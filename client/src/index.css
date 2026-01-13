@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Inder&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Outfit:wght@100..900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&family=Winky+Sans:ital,wght@0,300..900;1,300..900&display=swap');
+
+
+
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #f5f5f5;
+  --color-solid: #f0f9fd;
+  --color-primaryOne: #f0f9fd;
+  --color-primaryTwo: #fcf6ed;
+  --color-textColor: #404040;
+  --color-gary-50: #7b7b7b;
+  --color-black: #1e1e1e;
+
+}
+
+html, body {
+  color: var (--color-textColor);
+  scroll-behavior: smooth;
+  font-family: "inter", sans-serif ;
+}
+
+::-webkit-scrollbar{
+  display: none;
+}
+
+@layer components {
+  .max-padd-container{
+    @apply mx-auto max-w-[1900px] px-4 lg:px-12
+  }
+
+  .padd-container{
+    @apply mx-auto px-4 lg:px-12
+  }
+
+  .flexBetween{
+    @apply flex items-center justify-between
+  }
+
+  .flexStart{
+    @apply flex items-center justify-start
+  }
+
+  .flexEnd{
+    @apply flex items-center justify-end
+  }
+
+  .btn-solid{
+    @apply px-6 py-3 active:scale-95 transition bg-blue-300 border border-gray-500/20 rounded-full font-semibold 
+    text-textColor text-sm font-medium cursor-pointer
+  }
+
+  .btn-light{
+    @apply px-6 py-3 active:scale-95 transition bg-blue-300 border border-gray-500/20 rounded-full font-semibold 
+    text-textColor text-sm font-medium cursor-pointer
+  }
+
+  .btn-outline{
+    @apply px-6 py-3 active:scale-95 transition bg-blue-300 border border-gray-500/20 rounded-full font-semibold 
+    text-textColor text-sm font-medium cursor-pointer
+  }
+
+  .btn-white{
+    @apply px-6 py-3 active:scale-95 transition bg-blue-300 border border-gray-500/20 rounded-full font-semibold 
+    text-textColor text-sm font-medium cursor-pointer
+  } 
+}
