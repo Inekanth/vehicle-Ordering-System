@@ -52,6 +52,7 @@ import banner from "../assets/banner.png";
 import agencyReg from "../assets/agencyReg.png";
 import uploadIcon from "../assets/upload_icon.png"
 // Blogs
+
 import blog1 from "../assets/blogs/blog1.jpg";
 import blog2 from "../assets/blogs/blog2.jpg";
 import blog3 from "../assets/blogs/blog3.jpg";
