@@ -93,6 +93,6 @@ html, body {
   }
 
   p{
-    @apply leading-[1.3] text-[14px] text-gray-50;
+    @apply leading-[1.3] text-[14px] text-black;
   }
 }
