@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { assets } from "../assets/data";
 import Navbare from "./Navbare";
 
 import {useUser, useClerk, UserButton} from "@clerk/clerk-react"
+
 
 const Header = () => {
   const [menuOpened, setMenuOpened] = useState(false);
@@ -13,6 +14,8 @@ const Header = () => {
   const location = useLocation();
 
   const {user} = useUser ()
+  const {openSignIn} = useClerk ()
+  const navigate = useNavigate ()
 
   const BookingIcon = () => (
     <svg
@@ -30,7 +33,7 @@ const Header = () => {
         <path d="M15 12h-5" />
         <path d="M15 8h-5" />
         <path d="M19 17V5a2 2 0 0 0-2-2H4" />
-        <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 " />
+        <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1" />
       </svg>
   )
 
@@ -127,11 +130,32 @@ const Header = () => {
             </button>
 
             {/*User profile*/}
-            <div>
-              <button className="flex btn-solid bg-black text-white flexCenter gap-2 rounded-full">Login
-                <img src={assets.user} alt="UserIcon" className="invert" />
-              </button>
+            <div className="group">
+              {user ? (
+                <UserButton
+                  appearance={{
+                    elements: {
+                      userButtonAvatarBox: {
+                        width: "42px",
+                        height: "42px",
+                      },
+                    },
+                  }}
+                >
+                  <UserButton.MenuItems>
+                    <UserButton.Action 
+                      label="My Bookings"
+                      labelIcon={<BookingIcon/>}
+                      onClick={() => navigate ('/my-bookings')}
+                    />
+                  </UserButton.MenuItems>
+                </UserButton>
 
+              ) : (
+               <button onClick={openSignIn} className="flex btn-solid bg-black text-white flexCenter gap-2 rounded-full">Login
+                  <img src={assets.user} alt="UserIcon" className="invert" />
+               </button>
+              )}
             </div>
 
           </div>
